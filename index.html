@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 | By Sivashrekan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 65%, #020617 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Top Festive Fairy Lights */
+        .lights-wire {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            top: -6px;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            pointer-events: none;
+            border-bottom: 2px solid rgba(251, 191, 36, 0.25);
+            padding-bottom: 4px;
+        }
+        .bulb {
+            width: 12px;
+            height: 16px;
+            border-radius: 50% 50% 60% 60%;
+            position: relative;
+            animation: twinkle 1.8s infinite alternate;
+        }
+        .bulb:nth-child(3n+1) { background: #fbbf24; box-shadow: 0 0 14px #fbbf24; animation-delay: 0s; }
+        .bulb:nth-child(3n+2) { background: #f472b6; box-shadow: 0 0 14px #f472b6; animation-delay: 0.6s; }
+        .bulb:nth-child(3n+3) { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 1.2s; }
+        @keyframes twinkle {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+        /* Premium Golden Glass Card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 35px rgba(251, 191, 36, 0.12);
+        }
+        .vault-glow {
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.25), inset 0 0 20px rgba(251, 191, 36, 0.1);
+        }
+        /* Smooth Modal Fade */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #b45309; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-slate-100 relative flex flex-col justify-between min-h-screen">
+
+    <!-- Background Canvas for Stars & Built-in Fireworks -->
+    <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Festive Fairy Lights -->
+    <div class="lights-wire">
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+        <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+    </div>
+
+    <!-- Top Bar with Lock Icon -->
+    <header class="relative z-20 flex justify-between items-center px-5 pt-9 pb-3 max-w-5xl mx-auto w-full">
+        <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300">
+                <i class="fa-solid fa-sparkles"></i>
+            </span>
+            <span class="text-sm font-medium tracking-widest uppercase text-amber-200/90">New Year 2027</span>
+        </div>
+
+        <!-- Secret Vault Lock Button -->
+        <button onclick="openVaultModal()" title="Open Secret Wishes Vault"
+            class="group flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/80 border border-amber-400/40 text-amber-300 hover:bg-amber-500 hover:text-slate-950 transition-all duration-300 shadow-lg hover:shadow-amber-500/30">
+            <i class="fa-solid fa-lock text-sm group-hover:scale-110 transition-transform"></i>
+            <span class="text-xs font-semibold tracking-wider uppercase hidden sm:inline">Secret Vault</span>
+        </button>
+    </header>
+
+    <!-- Main Public New Year Greeting -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-10">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 max-w-2xl w-full text-center relative overflow-hidden">
+            <!-- Decorative corner accents -->
+            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-400/60 rounded-tl-xl"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-amber-400/60 rounded-tr-xl"></div>
+            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-amber-400/60 rounded-bl-xl"></div>
+            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-400/60 rounded-br-xl"></div>
+
+            <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-widest uppercase mb-6">
+                ✨ Welcome 2027 ✨
+            </div>
+
+            <h1 class="font-serif-title text-4xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-pink-300 leading-tight mb-4">
+                Happy New Year 2027
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-lg mx-auto mb-8">
+                May this brand new year bring you endless happiness, good health, peace of mind, and all the success you truly deserve. Leave behind the worries of 2026 and step into 2027 with a brave heart and a big smile!
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="launchFireworks()"
+                    class="px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-bold text-sm tracking-wide shadow-lg shadow-amber-500/25 hover:scale-105 active:scale-95 transition-transform flex items-center gap-2">
+                    <i class="fa-solid fa-fire"></i> Celebrate with Fireworks
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-6 px-4 text-slate-400 text-xs sm:text-sm">
+        <p>Made with ❤️ &nbsp;|&nbsp; <span class="text-amber-300 font-semibold tracking-wide">By Sivashrekan</span></p>
+    </footer>
+
+    <!-- Secret Vault Login Modal -->
+    <div id="vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md px-4">
+        <div class="glass-card vault-glow rounded-3xl p-7 sm:p-9 max-w-md w-full relative fade-in">
+            <button onclick="closeVaultModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Glowing Lock Badge -->
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center text-slate-950 shadow-xl shadow-amber-500/30">
+                <i class="fa-solid fa-lock text-2xl"></i>
+            </div>
+
+            <h2 class="font-serif-title text-2xl font-bold text-center text-amber-200 mb-1">VIP Secret Vault</h2>
+            <p class="text-xs text-center text-slate-400 mb-6">Enter your personal secret key to unlock your hidden message</p>
+
+            <!-- Secret Key Step -->
+            <div id="key-step">
+                <div class="relative mb-4">
+                    <i class="fa-solid fa-key absolute left-4 top-1/2 -translate-y-1/2 text-amber-400/70 text-sm"></i>
+                    <input type="text" id="secret-key-input" placeholder="Enter secret key..."
+                        onkeydown="if(event.key==='Enter') checkSecretKey()"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-950/80 border border-amber-400/30 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors text-sm">
+                </div>
+                <p id="vault-error" class="text-rose-400 text-xs text-center mb-3 hidden">Invalid secret key. Try again!</p>
+                <button onclick="checkSecretKey()"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold text-sm tracking-wide hover:opacity-95 transition-opacity shadow-lg shadow-amber-500/20">
+                    Unlock Message <i class="fa-solid fa-unlock-keyhole ml-1"></i>
+                </button>
+            </div>
+
+            <!-- Admin Password Step (Only for 'siva') -->
+            <div id="admin-pass-step" class="hidden">
+                <p class="text-xs text-center text-amber-300 mb-3">Admin access detected. Enter password:</p>
+                <div class="relative mb-4">
+                    <i class="fa-solid fa-shield-halved absolute left-4 top-1/2 -translate-y-1/2 text-amber-400/70 text-sm"></i>
+                    <input type="password" id="admin-pass-input" placeholder="Enter password..."
+                        onkeydown="if(event.key==='Enter') checkAdminPassword()"
+                        class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-950/80 border border-amber-400/30 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-colors text-sm">
+                </div>
+                <p id="admin-error" class="text-rose-400 text-xs text-center mb-3 hidden">Wrong password!</p>
+                <div class="flex gap-2">
+                    <button onclick="resetVaultSteps()" class="px-4 py-3 rounded-xl bg-slate-800 text-slate-300 text-sm font-medium">Back</button>
+                    <button onclick="checkAdminPassword()"
+                        class="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold text-sm">
+                        Open Admin Vault
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secret Wish Tribute Modal -->
+    <div id="wish-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md px-4 py-6">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[88vh] overflow-y-auto relative fade-in">
+            <button onclick="closeWishModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <span id="wish-badge" class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">Special Tribute</span>
+                <h2 id="wish-title" class="font-serif-title text-3xl font-bold text-amber-200"></h2>
+                <p id="wish-subtitle" class="text-sm text-slate-400 mt-1"></p>
+            </div>
+
+            <!-- Tags -->
+            <div id="wish-tags" class="flex flex-wrap justify-center gap-2 mb-6"></div>
+
+            <!-- About & Message Sections -->
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-200">
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-700/60">
+                    <h3 class="text-amber-300 font-semibold text-xs uppercase tracking-wider mb-2"><i class="fa-solid fa-heart mr-1.5"></i> About You</h3>
+                    <p id="wish-about"></p>
+                </div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-700/60">
+                    <h3 class="text-pink-300 font-semibold text-xs uppercase tracking-wider mb-2"><i class="fa-solid fa-star mr-1.5"></i> Memories & Thoughts</h3>
+                    <p id="wish-memory"></p>
+                </div>
+                <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-500/15 to-pink-500/10 border border-amber-400/30">
+                    <h3 class="text-amber-300 font-semibold text-xs uppercase tracking-wider mb-2"><i class="fa-solid fa-champagne-glasses mr-1.5"></i> Happy New Year 2027</h3>
+                    <p id="wish-message" class="font-medium text-amber-100"></p>
+                </div>
+            </div>
+
+            <div class="text-center mt-6">
+                <button onclick="closeWishModal()" class="px-6 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition-colors">
+                    Close Message
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal (For Siva) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md px-4 py-6">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[88vh] overflow-y-auto relative fade-in">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-2">Admin Access</span>
+                <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-200">Siva's Secret Vault</h2>
+                <p class="text-xs text-slate-400 mt-1">All secret keys and their dedicated wishes</p>
+            </div>
+
+            <div id="admin-list" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <script>
+        // Secret Wishes Database
+        const secretWishes = {
+            prema: {
+                displayKeys: "prema / premakumari",
+                title: "Prema Kumari",
+                subtitle: "My Unexpected Best Friend & Loosu Kutty",
+                badge: "MCA Bond",
+                tags: ["Overthinker", "Family Pillar", "Caring Soul", "Best Friend"],
+                about: "MCA course-la meet panni nalla pesa start panni just 2 months thaan aagi irukkum. Opposite gender-ah irunthalum namma naduvula irukka similarity neraya — especially overthinking behaviour and so much more. Expect pannatha oru super bond un kooda create aagi irukku. Future pathi, personal vishayamnu ellame share panra alavukku nalla friends aagittom.",
+                memory: "Nee un family-ku oru strong pillar mathiri ellarayum care pannuva, aana unakku yaarum illa nu ninaikkira. Intha year nee work & family-la neraya kashta pattu irukka, un painful past pathiyum ketten. 'Enna hurt panniratha, appuram limit-la irunthuruven, don't break me' nu nee sollite iruppa. Nee hurt aaguva nu theriyama ethavathu panni irunthalum, illa 2k27-la pannitalum — sorry dii loosu kutty!",
+                message: "I know nothing is permanent, but I truly wish our friendship stays permanent. Intha year nee kavala padama iru, naan irukken! Be brave my loosu, nee life-la periya aala vara ennoda manasara valthukal. Happy New Year 2027 Prema Kumari! ✨"
+            },
+            dharani: {
+                displayKeys: "dharani / dharani ji",
+                title: "Dharani Ji",
+                subtitle: "Hardworking Woman & MCA Friend",
+                badge: "Friendship Score: 60%",
+                tags: ["Hardworking", "Strong Woman", "Jii Vibe", "MCA Classmate"],
+                about: "MCA course-la oru random class-la nee mic on panni kathum pothu atha off panna solli pesi thaan romba naal kalichu namma pesa start pannom. Appuram konjam nalla pochi, namma friendship score 60% irukku nu kooda sonna!",
+                memory: "Ethavathu sonna mathavanga hurt aagiruvanga nu ippo vena nu thalli podura character unakku. Studies mattum pesikkalam nu oru incident vanthuchu, un amma bayanthathu normal thaan, aana atha konjam days manage pannitu appuram sonna. Loan, teeth treatment nu ellathaiyum thaniya pathukkira oru strong & hardworking woman nee.",
+                message: "Intha year-la neeyum oru nalla part-ah iruntha Jii. Unoda hard work ellathukkum 2027-la nalla results kedaikkanum, life romba peaceful-ah & happy-ah poganum. Happy New Year 2027 Dharani Ji! ✨"
+            },
+            priya: {
+                displayKeys: "magalae / priya akka / priya magalae",
+                title: "Priya Magalae",
+                subtitle: "Global Maths Teacher & Jolly Pakthar",
+                badge: "Senior Vibe",
+                tags: ["Maths Teacher (US/UK/AUS/IN)", "Jolly Character", "2000 Kid", "Pakthar"],
+                about: "Course-la join panna puthusula online meeting-la etho kelvi kekkura mathiri irunthuchi nu msg pannathu. First padikkira pillai mathiri irukke nu oru bayam irunthuchi, WhatsApp vanthu pesum pothu thaan 2000 birth, senior, and US, UK, AUS & India Maths teacher nu therinji orey shock!",
+                memory: "First periya aalu mathiri konjam pochi, appuram thaan therinjuthu age thaan vera, vibe ellame same thaan nu! Romba jolly-ana character, akka nu solla manasu varala, aana 'Priya Magalae' nu thaan solluven. (I am a god for her — ava ennoda pakthar mathiri 😂).",
+                message: "You are a really good friend loosu! Ippo neraya kadan irukku, laptop vera pochi nu sonna, aana ethukkum kavala padatha magalae ✨ Nanmai undagatum! 2027 unakku ellame nallatha amaiyattum. Happy New Year 2027 Priya Magalae! 🎉"
+            },
+            ranjith: {
+                displayKeys: "ranjith / ranjith bro",
+                title: "Ranjith Bro",
+                subtitle: "First Person I Spoke to in MCA",
+                badge: "Bro Vibe",
+                tags: ["First MCA Friend", "Same Vibe", "Chill Bro"],
+                about: "MCA course-la naan first pesuna person neenga thaan bro! Nammakulla one year age difference irunthalum, kooda padikkira paiyan vibe thaan eppavum irukku.",
+                memory: "Namma neraya pesunathu illa thaan, aana eppavavathu pesum pothu course-la ipdi apdi panranga nu kaluvi oothittu semma fun-ah pochi.",
+                message: "Intha New Year 2027 ungalukku nalla padiya poganum nu vendikkiren bro. Ellam nallatha nadakkattum! Happy New Year 2027 Ranjith Bro! 🔥"
+            },
+            angel: {
+                displayKeys: "angel",
+                title: "Angel",
+                subtitle: "My Favourite Person & Special One",
+                badge: "My Pokisham ❤️",
+                tags: ["Discord Google Course", "Series Queen", "1 Year Bond", "Special One"],
+                about: "Ennoda life-la Discord-la Google course moolama enaku kedaicha oru pokisham nee. Ellarum thevathaiya Google-la theduvanga, aana intha Angel enaku Google course-la kedaichi irukka! My favourite woman after my mom and sister is YOU ❤️.",
+                memory: "Intha 2026-la namma pesa start panni 1 year complete aachi. Neraya misunderstanding, overthinking, third person problems, apram Snapchat & Instagram 2 IDs block 😂 nu konjam heavy-ah pochi. Aana 1 month apparam ellam seri aaga oru chance kedaichu rendu perum purinjikittu marubadiyum sernthu irukkom — athu romba special. Un busy PG schedule, house work ellathukku naduvulayu nee oru Series Queen! Un pics paathen, aana un voice & real meet innum nadakkala. Intha New Year 1st day neeyum Virudhunagar-la irukka oru park-ku poren nu sonna, kooda vara try panren 🫂.",
+                message: "Namma rendu perum nerula illa call-la pesikkira antha day-kaga kaathu irukken. Ippo nee paakkalam nu sonna eppo naalum vara alavukku unna pidikkum. Intha 2k27 un kooda enter aaguren nu ninaikkum pothu romba happy-ah irukku. I wish you the very best in your life. Happy New Year 2027 Angel! ❤️✨"
+            },
+            muthupriya: {
+                displayKeys: "priya / muthu priya",
+                title: "Muthu Priya",
+                subtitle: "UG Classmate & Trusted Friend",
+                badge: "Fresh Start 2027",
+                tags: ["UG Friend", "Honest", "Fresh Start", "Strong"],
+                about: "Naan UG starting-la varum pothu ennoda friend Lingesh kooda pesuna first ponnu nee. First pesum pothe oru sandai / misunderstanding-la naan un kitta pesamale thaan irunthaen, aana college end aana apparam konjam konjam pesa start panni ippo oru nalla bond irukku.",
+                memory: "2k26-la unakkum Lingesh-kkum neraya sandai vanthuchi, intha year end-la kooda nee romba kashta patta. Nalla ponnu thaan nee, aana konjam bad words & kovam — it's ok, kovatha kattupaduthanum, porumaiya irukkanum. Unakku stress, pressure, depression irukku nu enaku puriyuthu; athukku correct solution solla theriyalanaalum, un feelings enaku nalla puriyum.",
+                message: "Just UG thaan mudinjirukku, life innum neraya irukku. Ellam nalla padiya nadakkum nu nambuvom. Intha 2027-la ellathaiyum maranthu oru fresh start pannu! Happy New Year 2027 Muthu Priya! ✨"
+            }
+        };
+
+        // Secret Key Aliases
+        const keyAliases = {
+            "prema": "prema",
+            "premakumari": "prema",
+            "prema kumari": "prema",
+            "dharani": "dharani",
+            "dharani ji": "dharani",
+            "dharaniji": "dharani",
+            "priya akka": "priya",
+            "priya magalae": "priya",
+            "priyamagalae": "priya",
+            "magalae": "priya",
+            "ranjith": "ranjith",
+            "ranjith bro": "ranjith",
+            "ranjithbro": "ranjith",
+            "angel": "angel",
+            "priya": "muthupriya",
+            "muthu priya": "muthupriya",
+            "muthupriya": "muthupriya"
+        };
+
+        function openVaultModal() {
+            resetVaultSteps();
+            const modal = document.getElementById('vault-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('secret-key-input').focus(), 100);
+        }
+
+        function closeVaultModal() {
+            const modal = document.getElementById('vault-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetVaultSteps() {
+            document.getElementById('key-step').classList.remove('hidden');
+            document.getElementById('admin-pass-step').classList.add('hidden');
+            document.getElementById('secret-key-input').value = '';
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('vault-error').classList.add('hidden');
+            document.getElementById('admin-error').classList.add('hidden');
+        }
+
+        function checkSecretKey() {
+            const raw = document.getElementById('secret-key-input').value.trim().toLowerCase();
+            if (raw === 'siva') {
+                document.getElementById('key-step').classList.add('hidden');
+                document.getElementById('admin-pass-step').classList.remove('hidden');
+                setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+                return;
+            }
+            const targetId = keyAliases[raw];
+            if (targetId && secretWishes[targetId]) {
+                closeVaultModal();
+                showWish(targetId);
+            } else {
+                document.getElementById('vault-error').classList.remove('hidden');
+            }
+        }
+
+        function checkAdminPassword() {
+            const pass = document.getElementById('admin-pass-input').value.trim();
+            if (pass === '2704') {
+                closeVaultModal();
+                openAdminModal();
+            } else {
+                document.getElementById('admin-error').classList.remove('hidden');
+            }
+        }
+
+        function showWish(id) {
+            const data = secretWishes[id];
+            if (!data) return;
+            document.getElementById('wish-badge').textContent = data.badge;
+            document.getElementById('wish-title').textContent = data.title;
+            document.getElementById('wish-subtitle').textContent = data.subtitle;
+            document.getElementById('wish-about').textContent = data.about;
+            document.getElementById('wish-memory').textContent = data.memory;
+            document.getElementById('wish-message').textContent = data.message;
+
+            const tagsEl = document.getElementById('wish-tags');
+            tagsEl.innerHTML = data.tags.map(t =>
+                `<span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-medium">${t}</span>`
+            ).join('');
+
+            const modal = document.getElementById('wish-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            launchFireworks();
+        }
+
+        function closeWishModal() {
+            const modal = document.getElementById('wish-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAdminModal() {
+            const listEl = document.getElementById('admin-list');
+            listEl.innerHTML = Object.entries(secretWishes).map(([id, item]) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/80 border border-slate-700/70">
+                    <div>
+                        <h4 class="font-bold text-amber-200">${item.title}</h4>
+                        <p class="text-xs text-slate-400">${item.subtitle}</p>
+                        <p class="text-xs text-amber-400/90 mt-1"><i class="fa-solid fa-key mr-1"></i> Key: <span class="font-mono">${item.displayKeys}</span></p>
+                    </div>
+                    <button onclick="closeAdminModal(); showWish('${id}')"
+                        class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shrink-0">
+                        View Wish
+                    </button>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Background Sparkles & Built-in Fireworks Animation
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let fireworkParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 65; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.8 + 0.4,
+                dy: Math.random() * 0.4 + 0.1,
+                alpha: Math.random() * 0.6 + 0.2
+            });
+        }
+
+        function createBurst(x, y) {
+            const colors = ['#fbbf24', '#f472b6', '#ffffff', '#fcd34d', '#fb7185', '#38bdf8'];
+            for (let i = 0; i < 45; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 2;
+                fireworkParticles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    r: Math.random() * 2.5 + 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.012
+                });
+            }
+        }
+
+        function launchFireworks() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#fbbf24', '#f472b6', '#ffffff', '#fcd34d']
+                });
+            }
+            createBurst(canvas.width * 0.25, canvas.height * 0.35);
+            setTimeout(() => createBurst(canvas.width * 0.75, canvas.height * 0.3), 180);
+            setTimeout(() => createBurst(canvas.width * 0.5, canvas.height * 0.25), 350);
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.y -= p.dy;
+                if (p.y < -5) {
+                    p.y = canvas.height + 5;
+                    p.x = Math.random() * canvas.width;
+                }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
+                ctx.fill();
+            });
+
+            for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+                const fp = fireworkParticles[i];
+                fp.x += fp.vx;
+                fp.y += fp.vy;
+                fp.vy += 0.06;
+                fp.alpha -= fp.decay;
+                if (fp.alpha <= 0) {
+                    fireworkParticles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = fp.alpha;
+                ctx.beginPath();
+                ctx.arc(fp.x, fp.y, fp.r, 0, Math.PI * 2);
+                ctx.fillStyle = fp.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateBg);
+        }
+
+        window.onload = function() {
+            animateBg();
+            setTimeout(launchFireworks, 600);
+        };
+    </script>
+</body>
+</html>
